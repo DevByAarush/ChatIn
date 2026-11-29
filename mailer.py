@@ -1,4 +1,4 @@
-"""Email delivery for ChatIn OTPs via Brevo HTTPS API (Render-safe) or SMTP."""
+"""Email delivery for ChatIn OTPs via Google Apps Script HTTPS webhook, Brevo, or SMTP."""
 
 from email.message import EmailMessage
 import os
@@ -6,6 +6,11 @@ import smtplib
 import requests
 
 BREVO_API_URL = "https://api.brevo.com/v3/smtp/email"
+
+
+def is_webhook_configured() -> bool:
+    """Return True when an HTTPS email webhook (e.g. Google Apps Script) is configured."""
+    return bool(os.environ.get("EMAIL_WEBHOOK_URL", "").strip())
 
 
 def is_brevo_configured() -> bool:
@@ -20,8 +25,8 @@ def is_brevo_configured() -> bool:
 
 
 def is_smtp_configured() -> bool:
-    """Return True when Brevo API or full SMTP credentials are present."""
-    if is_brevo_configured():
+    """Return True when any real email transport (webhook, Brevo, or SMTP) is present."""
+    if is_webhook_configured() or is_brevo_configured():
         return True
     return all(
         os.environ.get(key, "").strip()
@@ -46,6 +51,27 @@ def _build_email_bodies(code: str, action_label: str) -> tuple[str, str]:
         </div>
     """
     return text_body, html_body
+
+
+def _send_via_webhook(recipient: str, subject: str, text_body: str, html_body: str) -> None:
+    webhook_url = os.environ["EMAIL_WEBHOOK_URL"].strip()
+    webhook_secret = os.environ.get("EMAIL_WEBHOOK_SECRET", "").strip()
+    payload = {
+        "secret": webhook_secret,
+        "to": recipient,
+        "subject": subject,
+        "text": text_body,
+        "html": html_body,
+    }
+    resp = requests.post(webhook_url, json=payload, timeout=20, allow_redirects=True)
+    if resp.status_code >= 400:
+        raise RuntimeError(f"Email webhook returned HTTP {resp.status_code}: {resp.text}")
+    try:
+        data = resp.json()
+    except ValueError:
+        data = None
+    if isinstance(data, dict) and data.get("ok") is False:
+        raise RuntimeError(data.get("error") or "Email webhook rejected the request.")
 
 
 def _send_via_brevo(recipient: str, subject: str, text_body: str, html_body: str) -> None:
@@ -113,6 +139,10 @@ def send_otp_email(recipient: str, code: str, purpose: str) -> dict:
         else "ChatIn — Password reset verification code"
     )
     text_body, html_body = _build_email_bodies(code, action_label)
+
+    if is_webhook_configured():
+        _send_via_webhook(recipient, subject, text_body, html_body)
+        return {"sent": True, "dev_mode": False}
 
     if is_brevo_configured():
         _send_via_brevo(recipient, subject, text_body, html_body)

@@ -17,9 +17,7 @@ services:
         sync: false
       - key: APP_URL
         sync: false
-      - key: BREVO_API_KEY
+      - key: EMAIL_WEBHOOK_URL
         sync: false
-      - key: BREVO_SENDER_EMAIL
-        value: devbyaarush@gmail.com
-      - key: BREVO_SENDER_NAME
-        value: ChatIn
+      - key: EMAIL_WEBHOOK_SECRET
+        sync: false
