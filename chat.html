@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatIn — AI Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body class="chat-body" data-page="chat">
+    <div class="chat-shell">
+        <aside class="chat-sidebar" id="chat-sidebar" aria-label="Chat history">
+            <div class="sidebar-top">
+                <a href="index.html" class="sidebar-brand" aria-label="ChatIn home">
+                    <img src="logo.svg" alt="ChatIn logo" class="brand-logo">
+                </a>
+                <button type="button" id="new-chat-btn" class="new-chat-btn">+ New Chat</button>
+            </div>
+
+            <div class="sidebar-section sidebar-history-wrap">
+                <span class="sidebar-label">Recent Chats</span>
+                <ul id="conversation-list" class="conversation-list"></ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <span id="user-email-badge" class="user-email-badge">Loading...</span>
+                <button type="button" id="logout-btn" class="secondary-button logout-btn">Logout</button>
+            </div>
+        </aside>
+
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+        <section class="chat-main" aria-label="AI conversation">
+            <header class="chat-header">
+                <div class="chat-header-left">
+                    <button type="button" id="menu-toggle-btn" class="icon-btn" aria-label="Toggle sidebar">&#9776;</button>
+                    <div>
+                        <h1 id="chat-title" class="chat-title">New Chat</h1>
+                        <span id="active-model-badge" class="model-badge">ChatIn AI Assistant</span>
+                    </div>
+                </div>
+                <a href="chats.html" class="secondary-button header-link">Switch Model</a>
+            </header>
+
+            <div id="chat-messages" class="chat-messages" aria-live="polite">
+                <div id="chat-empty-state" class="chat-empty-state">
+                    <h2>How can ChatIn help you today?</h2>
+                    <p>Pick a prompt below or type your own message to get started.</p>
+                    <div class="prompt-chips">
+                        <button type="button" class="prompt-chip" data-prompt="Explain how session cookies work in Flask.">Explain Flask auth</button>
+                        <button type="button" class="prompt-chip" data-prompt="Write a clean Python function to validate and hash a 6-digit OTP.">Python OTP helper</button>
+                        <button type="button" class="prompt-chip" data-prompt="Give me 3 creative project ideas using an AI chatbot API.">Project ideas</button>
+                        <button type="button" class="prompt-chip" data-prompt="Help me polish a short introduction email for a developer portfolio.">Polish an email</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="chat-error" class="status-msg error hidden" role="alert"></div>
+
+            <form id="chat-form" class="chat-composer">
+                <label for="chat-input" class="sr-only">Message ChatIn</label>
+                <textarea id="chat-input" rows="1" placeholder="Ask ChatIn anything... (Enter to send, Shift+Enter for new line)" required></textarea>
+                <button type="submit" id="send-btn">Send</button>
+            </form>
+        </section>
+    </div>
+</body>
+</html>

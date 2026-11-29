@@ -1,0 +1,26 @@
+<svg width="420" height="120" viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ChatIn brand logo">
+  <defs>
+    <linearGradient id="chatinGradient" x1="12" y1="12" x2="102" y2="102" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67E8F9"/>
+      <stop offset="0.55" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="textGlow" x1="120" y1="0" x2="310" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="8" y="8" width="96" height="96" rx="28" fill="#0F172A"/>
+  <rect x="8" y="8" width="96" height="96" rx="28" fill="url(#chatinGradient)" fill-opacity="0.12"/>
+
+  <path d="M32 38.5C32 29.3873 39.3873 22 48.5 22H70.5C79.6127 22 87 29.3873 87 38.5V53.5C87 62.6127 79.6127 70 70.5 70H54L40 82V70H48.5C39.3873 70 32 62.6127 32 53.5V38.5Z" fill="url(#chatinGradient)"/>
+  <path d="M46 40C46 36.6863 48.6863 34 52 34H68C71.3137 34 74 36.6863 74 40V50C74 53.3137 71.3137 56 68 56H58L49.5 63.5V56H52C48.6863 56 46 53.3137 46 50V40Z" fill="#0F172A" fill-opacity="0.15"/>
+  <circle cx="58" cy="45" r="5" fill="#F8FAFC"/>
+  <circle cx="69" cy="45" r="5" fill="#F8FAFC" fill-opacity="0.8"/>
+  <path d="M34 84C39.5 78.5 47 75 58 75C71.5 75 80.5 80.5 84 84" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+
+  <text x="124" y="73" fill="url(#textGlow)" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="-0.8">Chat<tspan dx="3" fill="#38BDF8">In</tspan></text>
+  <circle cx="290" cy="44" r="6" fill="#38BDF8"/>
+  <path d="M291 29V20M291 69V60M276 44H267M325 44H316M280 33L273 26M309 33L316 26M280 55L273 62M309 55L316 62" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round" opacity="0.88"/>
+</svg>

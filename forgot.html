@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Reset — ChatIn</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body class="login-page" data-page="forgot">
+    <a href="index.html"><img class="login-logo" src="logo.svg" alt="ChatIn logo"></a>
+    <hr>
+
+    <h1>Forgot Password?</h1>
+    <div class="auth-stack">
+        <div id="status-msg" class="status-msg" aria-live="polite"></div>
+
+        <form id="forgot-send-form">
+            <div class="form">
+                <label for="email" class="sr-only">Email address</label>
+                <input type="email" id="email" name="email" placeholder="Email address" autocomplete="email" required>
+            </div>
+            <div class="login-btn">
+                <button type="submit">Send Reset Code</button>
+                <a href="login.html" class="secondary-button">Back to Login</a>
+            </div>
+        </form>
+
+        <form id="forgot-reset-form" class="otp-form hidden">
+            <p class="form-hint">Enter the OTP sent to <strong id="reset-email-label">your email</strong> and set a new password:</p>
+            <label for="otp" class="sr-only">OTP code</label>
+            <input type="text" id="otp" name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit OTP" autocomplete="one-time-code" required>
+            <label for="new-password" class="sr-only">New password</label>
+            <input type="password" id="new-password" name="new_password" placeholder="New password (min 8 chars)" minlength="8" autocomplete="new-password" required>
+            <label for="confirm-new-password" class="sr-only">Confirm new password</label>
+            <input type="password" id="confirm-new-password" name="confirm_password" placeholder="Confirm new password" minlength="8" autocomplete="new-password" required>
+            <div class="login-btn">
+                <button type="submit">Reset Password</button>
+                <button type="button" id="resend-reset-btn" class="secondary-button">Resend OTP</button>
+            </div>
+        </form>
+    </div>
+
+    <hr>
+    <footer>
+        <p align="center">&copy; 2026 ChatIn. All rights reserved.</p><br>
+
+        <nav aria-label="Footer navigation">
+            <a href="index.html#features">Features</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </footer>
+</body>
+</html>

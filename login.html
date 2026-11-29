@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — ChatIn</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body class="login-page" data-page="login">
+    <a href="index.html"><img class="login-logo" src="logo.svg" alt="ChatIn logo"></a>
+    <hr>
+
+    <h1>Login to ChatIn</h1>
+    <form id="login-form">
+        <div id="status-msg" class="status-msg" aria-live="polite"></div>
+        <div class="form">
+            <label for="email" class="sr-only">Email address</label>
+            <input type="email" id="email" name="email" placeholder="Email address" autocomplete="email" required>
+        </div>
+        <div class="form-password">
+            <label for="password" class="sr-only">Password</label>
+            <input type="password" id="password" name="password" placeholder="Password" autocomplete="current-password" required>
+            <div class="login-btn">
+                <button type="submit">Login</button>
+                <a href="register.html" class="secondary-button">Register</a>
+                <a href="forgot.html" class="secondary-button">Forgot Password?</a>
+            </div>
+        </div>
+    </form>
+    <hr>
+    <footer>
+        <p align="center">&copy; 2026 ChatIn. All rights reserved.</p><br>
+
+        <nav aria-label="Footer navigation">
+            <a href="index.html#features">Features</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </footer>
+</body>
+</html>
